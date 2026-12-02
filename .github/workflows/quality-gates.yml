@@ -42,7 +42,7 @@ jobs:
         run: npm run build
 
   sql-resubmission-test:
-    if: github.event_name == 'pull_request' && startsWith(github.event.pull_request.head.ref, 'feat/representation-claims-security')
+    if: github.event_name == 'pull_request' && (startsWith(github.event.pull_request.head.ref, 'feat/representation-claims-security') || github.event.pull_request.head.ref == 'feat/representation-security-integrated')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
