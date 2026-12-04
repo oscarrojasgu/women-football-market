@@ -349,6 +349,10 @@ export default function VerificationDashboard() {
     setAuthorized(false);
     setSubmissions([]);
     setClaims([]);
+    setRepresentationRequests([]);
+    setOfficialVerifications([]);
+    setPlayers({});
+    setClubs({});
   }
 
   if (loading && !user) {
@@ -444,6 +448,10 @@ export default function VerificationDashboard() {
         <div style={styles.statCard}>
           <div style={styles.statNumber}>{officialVerifications.length}</div>
           <div style={styles.statLabel}>{t("Pending official verification")}</div>
+        </div>
+        <div style={styles.statCard}>
+          <div style={styles.statNumber}>{representationRequests.length}</div>
+          <div style={styles.statLabel}>{t("Pending representation requests")}</div>
         </div>
       </section>
 
@@ -552,7 +560,7 @@ export default function VerificationDashboard() {
                 <div style={styles.cardTop}>
                   <div>
                     <div style={styles.playerName}>
-                      {players[item.player_id]?.full_name || "Unknown player"}
+                      {players[item.player_id]?.full_name || t("Unknown player")}
                     </div>
                     <div style={styles.field}>
                       {item.field_name || item.submission_type}
@@ -765,7 +773,7 @@ const styles = {
     maxWidth: 1100,
     margin: "0 auto 24px",
     display: "grid",
-    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
     gap: 14,
   },
   statCard: {
