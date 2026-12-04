@@ -79,4 +79,9 @@ jobs:
             echo "Expected representation review audit RLS migration was not found."
             exit 1
           fi
-          psql -h localhost -U postgres -d wfm_test -v ON_ERROR_STOP=1 -v migration_file="$migration_file" -v review_migration_file="$review_migration_file" -f tests/sql/representation-request-resubmission-test.sql
+          player_read_migration_file="$(find supabase/migrations -maxdepth 1 -type f -name '*_authenticated_public_player_read.sql' -print -quit)"
+          if [ -z "$player_read_migration_file" ]; then
+            echo "Expected authenticated public-player read migration was not found."
+            exit 1
+          fi
+          psql -h localhost -U postgres -d wfm_test -v ON_ERROR_STOP=1 -v migration_file="$migration_file" -v review_migration_file="$review_migration_file" -v player_read_migration_file="$player_read_migration_file" -f tests/sql/representation-request-resubmission-test.sql
