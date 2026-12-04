@@ -63,12 +63,11 @@ WFM's public product is organized around:
 
 M14 does not mark WFM as fully production-ready by itself. The following remain manual/operational gates:
 
-1. Commit a reproducible npm lockfile.
-2. Complete real-browser public route smoke testing.
-3. Complete authentication and RLS boundary testing.
-4. Complete commercial licensing end-to-end smoke testing.
-5. Complete desktop/tablet/mobile smoke testing.
-6. Rerun the final production build after the lockfile and manual fixes.
+1. Complete real-browser public route smoke testing.
+2. Complete authentication and RLS boundary testing.
+3. Complete commercial licensing end-to-end smoke testing.
+4. Complete desktop/tablet/mobile smoke testing.
+5. Rerun the final production build after manual fixes. The committed `package-lock.json` is already used by CI, where `npm ci` and the Next.js build pass.
 
 These are launch verification tasks, not reasons to add another major application layer.
 
@@ -79,7 +78,6 @@ M15 is now implemented as the Launch Operations & Data Growth layer.
 See `docs/M15_LAUNCH_OPERATIONS_DATA_GROWTH.md` for the operational model, source-acquisition workflow, quality monitoring, onboarding visibility and commercial controls.
 
 The remaining production-readiness gates from M9/M14 are still separate verification tasks:
-- reproducible npm lockfile
 - real-browser route smoke testing
 - authentication/RLS boundary testing
 - commercial end-to-end smoke testing
