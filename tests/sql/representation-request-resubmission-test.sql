@@ -17,6 +17,21 @@ grant usage on schema auth to public;
 
 create table public.wfm_admins (user_id uuid primary key);
 
+-- Public player records must remain readable to signed-in users as well as anon.
+create table public.players (
+  id uuid primary key,
+  full_name text not null
+);
+alter table public.players enable row level security;
+create policy "Public can read players"
+on public.players for select to anon using (true);
+create policy "WFM admins can view players"
+on public.players for select to authenticated
+using (exists (select 1 from public.wfm_admins a where a.user_id = auth.uid()));
+grant select on public.players to anon, authenticated;
+insert into public.players (id, full_name)
+values ('30000000-0000-0000-0000-000000000003', 'Public Player Fixture');
+
 create table public.representation_requests (
   id uuid primary key,
   user_id uuid not null,
@@ -95,6 +110,7 @@ $function$;
 
 \i :migration_file
 \i :review_migration_file
+\i :player_read_migration_file
 
 insert into public.representation_requests
   (id, user_id, status, relationship_type, evidence_url, notes, reviewed_at)
@@ -358,5 +374,27 @@ begin
   end if;
 end;
 $test$;
+
+-- A normal authenticated account must retain the same public player read access as anon.
+set role authenticated;
+select set_config('request.jwt.claim.sub', '80000000-0000-0000-0000-000000000008', false);
+do $test$
+begin
+  if (select count(*) from public.players) <> 1 then
+    raise exception 'Authenticated non-admin cannot read public player profiles';
+  end if;
+end;
+$test$;
+reset role;
+
+set role anon;
+do $test$
+begin
+  if (select count(*) from public.players) <> 1 then
+    raise exception 'Anonymous visitor cannot read public player profiles';
+  end if;
+end;
+$test$;
+reset role;
 
 select 'representation request and review audit SQL tests passed' as result;
