@@ -42,7 +42,7 @@ jobs:
         run: npm run build
 
   sql-resubmission-test:
-    if: github.event_name == 'pull_request' && startsWith(github.event.pull_request.head.ref, 'feat/representation-claims-security')
+    if: (github.event_name == 'pull_request' && (startsWith(github.event.pull_request.head.ref, 'feat/representation-claims-security') || github.event.pull_request.head.ref == 'feat/representation-security-integrated')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'feat/representation-claims-security') || github.ref_name == 'feat/representation-security-integrated'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
@@ -74,4 +74,14 @@ jobs:
             echo "Expected timestamped resubmission migration was not found."
             exit 1
           fi
-          psql -h localhost -U postgres -d wfm_test -v ON_ERROR_STOP=1 -v migration_file="$migration_file" -f tests/sql/representation-request-resubmission-test.sql
+          review_migration_file="$(find supabase/migrations -maxdepth 1 -type f -name '*_representation_review_audit_rls.sql' -print -quit)"
+          if [ -z "$review_migration_file" ]; then
+            echo "Expected representation review audit RLS migration was not found."
+            exit 1
+          fi
+          player_read_migration_file="$(find supabase/migrations -maxdepth 1 -type f -name '*_authenticated_public_player_read.sql' -print -quit)"
+          if [ -z "$player_read_migration_file" ]; then
+            echo "Expected authenticated public-player read migration was not found."
+            exit 1
+          fi
+          psql -h localhost -U postgres -d wfm_test -v ON_ERROR_STOP=1 -v migration_file="$migration_file" -v review_migration_file="$review_migration_file" -v player_read_migration_file="$player_read_migration_file" -f tests/sql/representation-request-resubmission-test.sql
