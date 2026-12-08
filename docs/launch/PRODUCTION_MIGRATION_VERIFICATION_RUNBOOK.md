@@ -18,8 +18,9 @@ This runbook covers the representation-request security changes and the authenti
 Project: `ypdamswhioaoqbersxjk`
 
 - Production migration history contains `20261122041150 / representation_request_resubmission`.
-- The PR branch contains `20261122032449_representation_request_resubmission.sql` and `20261122050000_representation_review_audit_rls.sql`.
-- The timestamp recorded in Production does **not** match the resubmission migration filename in the branch. Reconcile this before using `supabase db push` or any automated migration runner.
+- The branch migration was renamed to `20261122041150_representation_request_resubmission.sql` to match that recorded version. The old `20261122032449` filename was removed.
+- A read-only comparison of the live `private.resubmit_representation_request_impl` and `public.resubmit_representation_request` definitions confirms they match the SQL in the renamed migration, including the validation, ownership check, row lock, and `needs_evidence` gate. This supports the conclusion that the recorded Production migration corresponds to the branch implementation; retain the preflight comparison as a release check.
+- The separate `20261122050000_representation_review_audit_rls.sql` migration is not present in the Production migration ledger and remains a pending approved change.
 - Production's `public.review_representation_request(uuid,text,text,text,uuid,text)` is `SECURITY INVOKER`, checks WFM-admin membership inside its body, and is currently executable by both `anon` and `authenticated`.
 - Production's `representation_reviews` table has RLS enabled. The inspected policies include authenticated SELECT for the claimant and WFM admins, but no INSERT policy. The branch's audit migration adds the admin-only, consistency-checked INSERT policy and revokes anonymous execute on the review RPC.
 - Production's `players` table has RLS enabled, with an anonymous public SELECT policy and an authenticated SELECT policy restricted to WFM admins. The PR's authenticated-public-player migration adds the missing authenticated public SELECT policy. This is why signed-in non-admin users currently have a different player-directory read experience from anonymous visitors.
@@ -37,7 +38,7 @@ from supabase_migrations.schema_migrations
 order by version;
 ```
 
-Compare the result with the migration files on the exact PR head. In particular, reconcile Production's `20261122041150` record with the repository's `20261122032449` file. Confirm whether the production record represents the same SQL before deciding whether to rename, baseline, or otherwise reconcile the repository migration. Do not make a duplicate migration entry manually.
+Compare the result with the migration files on the exact PR head. Production's `20261122041150` record now matches the repository filename `20261122041150_representation_request_resubmission.sql`. The live function definitions were inspected and match that migration. Confirm this again immediately before release. Do not make a duplicate migration entry manually.
 
 ## Preflight: inspect relevant policy and function state
 
