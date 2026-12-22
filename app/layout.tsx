@@ -6,7 +6,7 @@ import './phase2-mobile.css'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { headers } from 'next/headers'
-import { isWfmLocale, DEFAULT_LOCALE } from './lib/i18n'
+import { isWfmLocale, DEFAULT_LOCALE, WFM_LOCALES, type WfmLocale } from './lib/i18n'
 import Header from './components/Header'
 import MobileNav from './components/MobileNav'
 import PlayerActions from './components/PlayerActions'
@@ -18,47 +18,60 @@ import AnalyticsConsent from './components/AnalyticsConsent'
 import VisitorTracker from './components/VisitorTracker'
 import Footer from './components/Footer'
 
+const siteUrl = 'https://www.womenfootballmarket.com'
+
+const localizedSiteCopy: Record<WfmLocale, { description: string }> = {
+  en: { description: 'Women’s football player, club, contract, salary, transfer and market-value data with scouting intelligence.' },
+  es: { description: 'Datos de jugadoras, clubes, contratos, salarios, traspasos y valores de mercado del fútbol femenino, con inteligencia de scouting.' },
+  pt: { description: 'Dados de jogadoras, clubes, contratos, salários, transferências e valores de mercado do futebol feminino, com inteligência de observação.' },
+  fr: { description: 'Données sur les joueuses, les clubs, les contrats, les salaires, les transferts et les valeurs marchandes du football féminin, avec des outils de recrutement.' },
+  de: { description: 'Daten zu Spielerinnen, Vereinen, Verträgen, Gehältern, Transfers und Marktwerten im Frauenfußball – mit Scouting-Analysen.' },
+}
+
 const wfmStructuredData = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Women’s Football Market",
-  url: "https://www.womenfootballmarket.com",
-  description: "Women’s football player, club, contract, salary, transfer and market-value data with scouting intelligence.",
+  url: siteUrl,
+  description: localizedSiteCopy.en.description,
   sameAs: [],
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://www.womenfootballmarket.com'),
-  title: {
-    default: 'Women’s Football Market',
-    template: '%s | Women’s Football Market'
-  },
-  description: 'Women’s football player, club, contract, salary, transfer and market-value data with scouting intelligence.',
-  openGraph: {
-    type: 'website',
-    siteName: 'Women’s Football Market',
-    title: 'Women’s Football Market',
-    description: 'Women’s football player, club, contract, salary, transfer and market-value data with scouting intelligence.',
-    url: 'https://www.womenfootballmarket.com'
-  },
-  alternates: {
-    canonical: 'https://www.womenfootballmarket.com',
-    languages: {
-      en: 'https://www.womenfootballmarket.com',
-      es: 'https://www.womenfootballmarket.com/es',
-      pt: 'https://www.womenfootballmarket.com/pt',
-      fr: 'https://www.womenfootballmarket.com/fr',
-      de: 'https://www.womenfootballmarket.com/de'
-    }
-  },
-  twitter: {
-    card: 'summary',
-    title: 'Women’s Football Market',
-    description: 'Women’s football player, club, contract, salary, transfer and market-value data with scouting intelligence.'
-  },
-  robots: {
-    index: true,
-    follow: true
+export async function generateMetadata(): Promise<Metadata> {
+  const requestHeaders = await headers()
+  const requestLocale = requestHeaders.get('x-wfm-locale')
+  const locale: WfmLocale = isWfmLocale(requestLocale) ? requestLocale : DEFAULT_LOCALE
+  const localePrefix = locale === 'en' ? '' : `/${locale}`
+  const canonical = `${siteUrl}${localePrefix || ''}`
+  const description = localizedSiteCopy[locale].description
+  const languages = Object.fromEntries(
+    WFM_LOCALES.map((language) => [
+      language,
+      `${siteUrl}${language === 'en' ? '' : `/${language}`}`,
+    ])
+  )
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: 'Women’s Football Market',
+      template: '%s | Women’s Football Market',
+    },
+    description,
+    openGraph: {
+      type: 'website',
+      siteName: 'Women’s Football Market',
+      title: 'Women’s Football Market',
+      description,
+      url: canonical,
+    },
+    alternates: { canonical, languages },
+    twitter: {
+      card: 'summary',
+      title: 'Women’s Football Market',
+      description,
+    },
+    robots: { index: true, follow: true },
   }
 }
 
