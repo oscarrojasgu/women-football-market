@@ -89,7 +89,7 @@ export default function ContactRequestsAdminPage() {
                   {STATUS_OPTIONS.map((status) => <option key={status} value={status}>{status}</option>)}
                 </select>
               </div>
-              <div style={{ marginTop: 10, fontSize: 12, textTransform: 'uppercase', letterSpacing: '.08em' }}>{t(row.request_type === 'data_correction' ? 'Data correction' : row.request_type === 'privacy' ? 'Privacy & data rights' : row.request_type === 'verification' ? 'Club / agency verification' : row.request_type === 'licensing' ? 'Licensing / copyright' : row.request_type === 'commercial' ? 'Commercial access' : 'General support')}</div>
+              <div style={{ marginTop: 10, fontSize: 12, textTransform: 'uppercase', letterSpacing: '.08em' }}>{t(row.request_type === 'data_correction' ? 'Data correction' : row.request_type === 'privacy' ? 'Privacy & data rights' : row.request_type === 'verification' ? 'Club / agency verification' : row.request_type === 'licensing' ? 'Licensing / copyright' : row.request_type === 'commercial' && row.subject.toLowerCase().includes('advertising') ? 'Advertising & sponsorship' : row.request_type === 'commercial' ? 'Commercial access' : 'General support')}</div>
               <p style={{ whiteSpace: 'pre-wrap' }}>{row.message}</p>
               {row.record_url && <a href={row.record_url} target="_blank" rel="noreferrer" className="outline">{t('Open referenced page')}</a>}
               <div className="account-muted" style={{ marginTop: 10 }}>{new Date(row.created_at).toLocaleString()}</div>

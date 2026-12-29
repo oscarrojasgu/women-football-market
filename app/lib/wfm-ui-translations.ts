@@ -632,3 +632,96 @@ Object.assign(DE, {
 });
 
 export const WFM_UI_TRANSLATIONS: Record<WfmLocale, Record<string,string>> = { en: EN, es: ES, pt: PT, fr: FR, de: DE }
+
+
+Object.assign(EN, {
+  "Advertise with WFM":"Advertise with WFM",
+  "Partner with the women's football ecosystem":"Partner with the women's football ecosystem",
+  "Women’s Football Market is building an independent platform for discovering and researching women’s football.":"Women’s Football Market is building an independent platform for discovering and researching women’s football.",
+  "We are opening conversations with a small group of relevant brands and organizations interested in supporting the growth of the women's game.":"We are opening conversations with a small group of relevant brands and organizations interested in supporting the growth of the women's game.",
+  "Founding Partner":"Founding Partner","Section Sponsor":"Section Sponsor","Campaign Placement":"Campaign Placement","Sponsored Feature":"Sponsored Feature",
+  "A limited introductory partnership with agreed visibility across selected public areas of WFM.":"A limited introductory partnership with agreed visibility across selected public areas of WFM.",
+  "Associate your brand with a relevant WFM area such as Players, Clubs, Competitions, Transfers, or Scouting.":"Associate your brand with a relevant WFM area such as Players, Clubs, Competitions, Transfers, or Scouting.",
+  "A fixed-term, clearly labeled placement on selected public pages.":"A fixed-term, clearly labeled placement on selected public pages.",
+  "An advertiser-funded feature or interview, clearly disclosed and reviewed for accuracy.":"An advertiser-funded feature or interview, clearly disclosed and reviewed for accuracy.",
+  "How WFM handles sponsorship":"How WFM handles sponsorship",
+  "Paid placements and sponsored features are clearly identified. Sponsors do not influence player records, salary information, transfers, market values, rankings, or independent data decisions.":"Paid placements and sponsored features are clearly identified. Sponsors do not influence player records, salary information, transfers, market values, rankings, or independent data decisions.",
+  "Audience metrics are being verified. We do not currently promise traffic, impressions, clicks, or conversions.":"Audience metrics are being verified. We do not currently promise traffic, impressions, clicks, or conversions.",
+  "Discuss an advertising or sponsorship opportunity":"Discuss an advertising or sponsorship opportunity",
+  "Tell us about your organization and the type of partnership you have in mind.":"Tell us about your organization and the type of partnership you have in mind.",
+  "Advertising inquiries are routed to WFM's existing commercial contact workflow.":"Advertising inquiries are routed to WFM's existing commercial contact workflow."
+});
+Object.assign(ES, {
+  "Advertise with WFM":"Anúnciate con WFM",
+  "Partner with the women's football ecosystem":"Conecta con el ecosistema del fútbol femenino",
+  "Women’s Football Market is building an independent platform for discovering and researching women’s football.":"Women’s Football Market está creando una plataforma independiente para descubrir e investigar el fútbol femenino.",
+  "We are opening conversations with a small group of relevant brands and organizations interested in supporting the growth of the women's game.":"Estamos iniciando conversaciones con un grupo reducido de marcas y organizaciones interesadas en apoyar el crecimiento del fútbol femenino.",
+  "Founding Partner":"Socio fundador","Section Sponsor":"Patrocinador de sección","Campaign Placement":"Ubicación de campaña","Sponsored Feature":"Contenido patrocinado",
+  "A limited introductory partnership with agreed visibility across selected public areas of WFM.":"Una colaboración introductoria limitada con visibilidad acordada en áreas públicas seleccionadas de WFM.",
+  "Associate your brand with a relevant WFM area such as Players, Clubs, Competitions, Transfers, or Scouting.":"Asocia tu marca con una sección relevante de WFM, como Jugadoras, Clubes, Competiciones, Traspasos o Scouting.",
+  "A fixed-term, clearly labeled placement on selected public pages.":"Una ubicación por tiempo limitado, claramente identificada, en páginas públicas seleccionadas.",
+  "An advertiser-funded feature or interview, clearly disclosed and reviewed for accuracy.":"Un reportaje o entrevista financiados por un anunciante, claramente identificados y revisados para comprobar su exactitud.",
+  "How WFM handles sponsorship":"Cómo gestiona WFM los patrocinios",
+  "Paid placements and sponsored features are clearly identified. Sponsors do not influence player records, salary information, transfers, market values, rankings, or independent data decisions.":"Las ubicaciones pagadas y el contenido patrocinado se identifican claramente. Los patrocinadores no influyen en los registros de jugadoras, salarios, traspasos, valores de mercado, clasificaciones ni decisiones independientes sobre datos.",
+  "Audience metrics are being verified. We do not currently promise traffic, impressions, clicks, or conversions.":"Estamos verificando las métricas de audiencia. Actualmente no prometemos tráfico, impresiones, clics ni conversiones.",
+  "Discuss an advertising or sponsorship opportunity":"Habla con nosotros sobre publicidad o patrocinio",
+  "Tell us about your organization and the type of partnership you have in mind.":"Cuéntanos sobre tu organización y el tipo de colaboración que tienes en mente.",
+  "Advertising inquiries are routed to WFM's existing commercial contact workflow.":"Las consultas publicitarias se envían al canal comercial existente de WFM."
+});
+Object.assign(PT, {
+  "Advertise with WFM":"Anuncie com a WFM",
+  "Partner with the women's football ecosystem":"Faça parceria com o ecossistema do futebol feminino",
+  "Women’s Football Market is building an independent platform for discovering and researching women’s football.":"A Women’s Football Market está criando uma plataforma independente para descobrir e pesquisar o futebol feminino.",
+  "We are opening conversations with a small group of relevant brands and organizations interested in supporting the growth of the women's game.":"Estamos iniciando conversas com um pequeno grupo de marcas e organizações interessadas em apoiar o crescimento do futebol feminino.",
+  "Founding Partner":"Parceiro fundador","Section Sponsor":"Patrocinador de seção","Campaign Placement":"Posicionamento de campanha","Sponsored Feature":"Conteúdo patrocinado",
+  "A limited introductory partnership with agreed visibility across selected public areas of WFM.":"Uma parceria introdutória limitada com visibilidade acordada em áreas públicas selecionadas da WFM.",
+  "Associate your brand with a relevant WFM area such as Players, Clubs, Competitions, Transfers, or Scouting.":"Associe sua marca a uma área relevante da WFM, como Jogadoras, Clubes, Competições, Transferências ou Scouting.",
+  "A fixed-term, clearly labeled placement on selected public pages.":"Um posicionamento por prazo definido, claramente identificado, em páginas públicas selecionadas.",
+  "An advertiser-funded feature or interview, clearly disclosed and reviewed for accuracy.":"Uma matéria ou entrevista financiada por anunciante, claramente identificada e revisada quanto à precisão.",
+  "How WFM handles sponsorship":"Como a WFM administra patrocínios",
+  "Paid placements and sponsored features are clearly identified. Sponsors do not influence player records, salary information, transfers, market values, rankings, or independent data decisions.":"Posicionamentos pagos e conteúdos patrocinados são claramente identificados. Patrocinadores não influenciam registros de jogadoras, salários, transferências, valores de mercado, classificações ou decisões independentes sobre dados.",
+  "Audience metrics are being verified. We do not currently promise traffic, impressions, clicks, or conversions.":"As métricas de audiência estão sendo verificadas. Atualmente não prometemos tráfego, impressões, cliques ou conversões.",
+  "Discuss an advertising or sponsorship opportunity":"Converse sobre uma oportunidade de publicidade ou patrocínio",
+  "Tell us about your organization and the type of partnership you have in mind.":"Conte-nos sobre sua organização e o tipo de parceria que você tem em mente.",
+  "Advertising inquiries are routed to WFM's existing commercial contact workflow.":"As consultas de publicidade são encaminhadas ao fluxo comercial existente da WFM."
+});
+Object.assign(FR, {
+  "Advertise with WFM":"Faire de la publicité avec WFM",
+  "Partner with the women's football ecosystem":"Devenir partenaire de l’écosystème du football féminin",
+  "Women’s Football Market is building an independent platform for discovering and researching women’s football.":"Women’s Football Market développe une plateforme indépendante pour découvrir et analyser le football féminin.",
+  "We are opening conversations with a small group of relevant brands and organizations interested in supporting the growth of the women's game.":"Nous échangeons avec un petit groupe de marques et d’organisations souhaitant soutenir le développement du football féminin.",
+  "Founding Partner":"Partenaire fondateur","Section Sponsor":"Sponsor de rubrique","Campaign Placement":"Emplacement de campagne","Sponsored Feature":"Contenu sponsorisé",
+  "A limited introductory partnership with agreed visibility across selected public areas of WFM.":"Un partenariat de lancement limité avec une visibilité convenue sur certaines pages publiques de WFM.",
+  "Associate your brand with a relevant WFM area such as Players, Clubs, Competitions, Transfers, or Scouting.":"Associez votre marque à une rubrique WFM pertinente comme Joueuses, Clubs, Compétitions, Transferts ou Recrutement.",
+  "A fixed-term, clearly labeled placement on selected public pages.":"Un emplacement à durée définie, clairement identifié, sur certaines pages publiques.",
+  "An advertiser-funded feature or interview, clearly disclosed and reviewed for accuracy.":"Un article ou entretien financé par un annonceur, clairement signalé et vérifié.",
+  "How WFM handles sponsorship":"La gestion des partenariats par WFM",
+  "Paid placements and sponsored features are clearly identified. Sponsors do not influence player records, salary information, transfers, market values, rankings, or independent data decisions.":"Les emplacements payants et contenus sponsorisés sont clairement identifiés. Les sponsors n’influencent pas les fiches des joueuses, salaires, transferts, valeurs marchandes, classements ni décisions indépendantes sur les données.",
+  "Audience metrics are being verified. We do not currently promise traffic, impressions, clicks, or conversions.":"Les statistiques d’audience sont en cours de vérification. Nous ne garantissons actuellement ni trafic, ni impressions, ni clics, ni conversions.",
+  "Discuss an advertising or sponsorship opportunity":"Discuter d’une opportunité publicitaire ou de sponsoring",
+  "Tell us about your organization and the type of partnership you have in mind.":"Présentez-nous votre organisation et le type de partenariat envisagé.",
+  "Advertising inquiries are routed to WFM's existing commercial contact workflow.":"Les demandes publicitaires sont dirigées vers le processus commercial existant de WFM."
+});
+Object.assign(DE, {
+  "Advertise with WFM":"Mit WFM werben",
+  "Partner with the women's football ecosystem":"Partner im Frauenfußball-Ökosystem werden",
+  "Women’s Football Market is building an independent platform for discovering and researching women’s football.":"Women’s Football Market entwickelt eine unabhängige Plattform zur Entdeckung und Recherche des Frauenfußballs.",
+  "We are opening conversations with a small group of relevant brands and organizations interested in supporting the growth of the women's game.":"Wir führen Gespräche mit einer kleinen Gruppe passender Marken und Organisationen, die das Wachstum des Frauenfußballs unterstützen möchten.",
+  "Founding Partner":"Gründungspartner","Section Sponsor":"Bereichssponsor","Campaign Placement":"Kampagnenplatzierung","Sponsored Feature":"Gesponserter Beitrag",
+  "A limited introductory partnership with agreed visibility across selected public areas of WFM.":"Eine zeitlich begrenzte Einführungspartnerschaft mit vereinbarter Sichtbarkeit auf ausgewählten öffentlichen WFM-Seiten.",
+  "Associate your brand with a relevant WFM area such as Players, Clubs, Competitions, Transfers, or Scouting.":"Verbinden Sie Ihre Marke mit einem passenden WFM-Bereich wie Spielerinnen, Vereine, Wettbewerbe, Transfers oder Scouting.",
+  "A fixed-term, clearly labeled placement on selected public pages.":"Eine zeitlich begrenzte, klar gekennzeichnete Platzierung auf ausgewählten öffentlichen Seiten.",
+  "An advertiser-funded feature or interview, clearly disclosed and reviewed for accuracy.":"Ein vom Werbepartner finanzierter Beitrag oder ein Interview, klar gekennzeichnet und auf Richtigkeit geprüft.",
+  "How WFM handles sponsorship":"So handhabt WFM Sponsoring",
+  "Paid placements and sponsored features are clearly identified. Sponsors do not influence player records, salary information, transfers, market values, rankings, or independent data decisions.":"Bezahlte Platzierungen und gesponserte Beiträge werden klar gekennzeichnet. Sponsoren beeinflussen weder Spielerinnendatensätze, Gehaltsinformationen, Transfers, Marktwerte, Ranglisten noch unabhängige Datenentscheidungen.",
+  "Audience metrics are being verified. We do not currently promise traffic, impressions, clicks, or conversions.":"Die Reichweitenkennzahlen werden derzeit überprüft. Wir versprechen aktuell weder Traffic noch Impressionen, Klicks oder Conversions.",
+  "Discuss an advertising or sponsorship opportunity":"Eine Werbe- oder Sponsoringmöglichkeit besprechen",
+  "Tell us about your organization and the type of partnership you have in mind.":"Erzählen Sie uns von Ihrer Organisation und der gewünschten Partnerschaft.",
+  "Advertising inquiries are routed to WFM's existing commercial contact workflow.":"Werbeanfragen werden an den bestehenden kommerziellen Kontaktprozess von WFM weitergeleitet."
+});
+
+Object.assign(EN, { "Advertising & sponsorship":"Advertising & sponsorship" });
+Object.assign(ES, { "Advertising & sponsorship":"Publicidad y patrocinios" });
+Object.assign(PT, { "Advertising & sponsorship":"Publicidade e patrocínios" });
+Object.assign(FR, { "Advertising & sponsorship":"Publicité et partenariats" });
+Object.assign(DE, { "Advertising & sponsorship":"Werbung und Sponsoring" });

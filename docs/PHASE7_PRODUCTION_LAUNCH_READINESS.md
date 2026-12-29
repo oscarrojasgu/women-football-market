@@ -31,7 +31,7 @@ Status: Final manual gate required
 - Dependencies are pinned rather than using direct `latest` tags.
 - Production-build GitHub Actions workflow is present.
 - Route-level and global error boundaries are present.
-- A committed npm lockfile is still required before the final production gate is closed.
+- `package-lock.json` is committed, and the current GitHub quality-gates run completed `npm ci` and the Next.js production build successfully.
 
 ## M13 commercial readiness
 - Commercial licensing product catalog is implemented.
@@ -49,8 +49,7 @@ Status: Final manual gate required
 ## Final production gate still required
 
 ### 1. Dependency reproducibility
-- Add and commit `package-lock.json`.
-- Re-run the production build after the lockfile is present.
+- Confirm `package-lock.json` remains committed and `npm ci` passes in CI. This gate is currently complete.
 
 ### 2. Public-route smoke test
 Verify in a real browser:
@@ -120,7 +119,7 @@ Pay particular attention to:
 | M12 club/agency workflows | Complete |
 | M13 commercial licensing | Complete |
 | Licensing admin import correction | Complete |
-| npm lockfile | Required |
+| npm lockfile / reproducible install | Complete |
 | Live browser route verification | Required |
 | Auth/RLS boundary verification | Required |
 | Commercial workflow smoke test | Required |

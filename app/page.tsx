@@ -619,7 +619,7 @@ export default function Home() {
               fontWeight: 800,
             }}
           >
-            The Women’s Football Market.
+            {t("The Women’s Football Market.")}
             <br />
             <em
               style={{
