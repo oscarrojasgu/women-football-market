@@ -719,3 +719,9 @@ Object.assign(DE, {
   "Tell us about your organization and the type of partnership you have in mind.":"Erzählen Sie uns von Ihrer Organisation und der gewünschten Partnerschaft.",
   "Advertising inquiries are routed to WFM's existing commercial contact workflow.":"Werbeanfragen werden an den bestehenden kommerziellen Kontaktprozess von WFM weitergeleitet."
 });
+
+Object.assign(EN, { "Advertising & sponsorship":"Advertising & sponsorship" });
+Object.assign(ES, { "Advertising & sponsorship":"Publicidad y patrocinios" });
+Object.assign(PT, { "Advertising & sponsorship":"Publicidade e patrocínios" });
+Object.assign(FR, { "Advertising & sponsorship":"Publicité et partenariats" });
+Object.assign(DE, { "Advertising & sponsorship":"Werbung und Sponsoring" });
