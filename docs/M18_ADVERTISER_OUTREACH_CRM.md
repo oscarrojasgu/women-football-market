@@ -1,7 +1,7 @@
 # M18 — WFM Advertiser Outreach CRM
 
 Prepared: 2026-12-22
-Status: Research tracker only. No messages sent; no prospect has expressed interest.
+Status: Research tracker only. No messages sent; no prospect has expressed interest. Public advertising inquiry page is implemented on the working branch at /advertise and routes submissions into the existing WFM commercial contact inbox.
 
 ## Operating rules
 - Use company-published business contact channels only. Do not infer or guess employee email addresses.
@@ -14,7 +14,7 @@ Status: Research tracker only. No messages sent; no prospect has expressed inter
 
 | Priority | Prospect | Lead type | Verified public route | Pitch angle | Status | Next action |
 |---:|---|---|---|---|---|---|
-| 1 | Spiideo | Advertiser / technology partner | info@spiideo.com — Spiideo says this inbox handles general partnership, media, and sponsor opportunities. https://www.spiideo.com/contact/ | Women's football video, analysis, and scouting technology sponsorship; propose a modest pilot. | Not contacted | Prepare tailored email; ask for partnerships/marketing lead. |
+| 1 | Spiideo | Advertiser / technology partner | info@spiideo.com — official general partnership, media, and sponsor inbox. https://www.spiideo.com/contact/ ; Todd Patton, VP of Product Marketing, is named as Spiideo's media contact at todd.patton@spiideo.com in its IWSOC partnership release; use only to request routing to partnerships, not assume he owns ad sales. https://www.spiideo.com/news/iwsoc-spiideo-partnership/ | Women's football video, analysis, and scouting technology sponsorship; propose a modest pilot. | Not contacted | Prepare tailored email; ask for partnerships/marketing lead. |
 | 2 | LeagueApps | Advertiser / ecosystem partner | hello@leagueapps.com — official contact page identifies this for administrative inquiries including partnership and media. https://leagueapps.com/contact/ | Club operations, registration, and women's football ecosystem sponsorship. | Not contacted | Prepare tailored email; request partnership/media routing. |
 | 3 | All Ball Pro | Advertiser / equipment brand | info@allballpro.com; 855-287-1745. https://allballpro.com/pages/contact-us | Player development and training equipment feature or sponsored equipment guide. | Not contacted | Ask whether marketing/affiliate partnerships are handled by this inbox. |
 | 4 | Veo | Advertiser / technology partner | Official partner application: https://www.veo.com/en-us/become-a-partner | Women's football scouting/video section sponsorship or editorially separated product campaign. | Not contacted | Submit a partnership inquiry only after WFM contact identity and media kit are ready. |
@@ -45,7 +45,7 @@ For every outreach, record:
 - Opt-out or do-not-contact flag
 - Proposed placement, term, deliverables, price, and approval status
 
-## Suggested first wave
+## WFM advertiser inquiry route\n- Public landing page: https://www.womenfootballmarket.com/advertise (working-branch implementation; not public production until merged/deployed).\n- CTA submits through /contact?topic=advertising and uses the existing commercial request type; admin contact inbox already supports commercial requests.\n- No new database table, external email address, or email automation is required for the initial inquiry flow.\n\n## Suggested first wave
 Start with Spiideo, LeagueApps, All Ball Pro, and Veo. These have the clearest soccer-technology/equipment fit and verified official contact routes. Approach Lou Fusz separately as a local relationship. Keep 314 Soccer Club in the community-partner lane rather than treating it as a paying advertiser by default.
 
 ## Launch gate before sending
