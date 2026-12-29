@@ -15,6 +15,7 @@ export default function Footer() {
           <Link href="/data-corrections" style={{ color: '#111', fontSize: 12 }}>{t('Data Corrections')}</Link>
           <Link href="/pricing" style={{ color: '#111', fontSize: 12 }}>{t('Pricing')}</Link>
           <Link href="/contact" style={{ color: '#111', fontSize: 12 }}>{t('Contact')}</Link>
+          <Link href="/advertise" style={{ color: '#111', fontSize: 12 }}>{t('Advertise with WFM')}</Link>
         </nav>
       </div>
     </footer>
