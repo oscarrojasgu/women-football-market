@@ -1,6 +1,6 @@
 'use client'
 
-import { FormEvent, useState } from 'react'
+import { FormEvent, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '../lib/supabase'
 import { useWfmT } from '../lib/use-wfm-t'
@@ -26,6 +26,15 @@ export default function ContactPage() {
   const [website, setWebsite] = useState('')
   const [sending, setSending] = useState(false)
   const [result, setResult] = useState('')
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('topic') === 'advertising') {
+      setType('commercial')
+      setSubject('Advertising & sponsorship inquiry')
+      setMessage('I am interested in discussing advertising or sponsorship opportunities with Women’s Football Market.')
+    }
+  }, [])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
