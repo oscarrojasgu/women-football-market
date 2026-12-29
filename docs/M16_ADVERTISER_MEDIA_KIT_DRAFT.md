@@ -48,7 +48,7 @@ For each pilot campaign, WFM can agree in advance on placement dates, page conte
 
 We are speaking with a small group of organizations that want to support and grow women's football.
 
-**Contact:** [Add WFM advertising contact email]  
+**Advertising and sponsorship inquiries:** https://www.womenfootballmarket.com/advertise  
 **Website:** https://www.womenfootballmarket.com
 
-*Draft for sales preparation. Confirm publisher identity, contact details, inventory, analytics, terms, and pricing before external distribution.*
+*Draft for sales preparation. The public inquiry route is implemented on the working branch but is not live on Production until approved and deployed. Confirm publisher identity, inventory, analytics, terms, and pricing before external distribution.*
